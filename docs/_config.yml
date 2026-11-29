@@ -80,3 +80,7 @@ defaults:
       type: "storage_box"
     values:
       toc: true
+
+sass:
+  silence_deprecations:
+    - import
