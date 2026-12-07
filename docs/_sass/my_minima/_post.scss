@@ -193,30 +193,84 @@ $toc-side-left: 30px;
 }
 
 // Code Block Copy Button
-pre.has-copy-btn {
+.code-block {
   position: relative;
-  padding-top: 30px;
-  padding-right: 60px;
-  box-sizing: border-box;
+  margin-bottom: $spacing-unit * .5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 10px;
+  background: $code-background-color;
+}
+
+.code-block-lang {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-block .highlight,
+.code-block pre {
+  margin-bottom: 0;
+  border-radius: 0;
 }
 
 .copy-btn {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #ccc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
   border-radius: 3px;
-  padding: 2px 6px;
-  font-size: 12px;
+  background: transparent;
   cursor: pointer;
-  z-index: 10;
-  color: #333;
   transition: background 0.2s;
 }
 
 .copy-btn:hover {
-  background: rgba(255, 255, 255, 1);
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.copy-btn img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: brightness(0);
+}
+
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-50% + 8px));
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
 }
 
 // Media Queries

@@ -111,25 +111,78 @@ layout: base
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
+    var toast = document.createElement('div');
+    toast.className = 'copy-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+    var toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.remove('show');
+      }, 1800);
+    }
+
     document.querySelectorAll('pre').forEach(function(pre) {
-      pre.classList.add('has-copy-btn');
+      var container = pre.closest('.highlighter-rouge') || pre;
+
+      var lang = '';
+      container.classList.forEach(function(cls) {
+        if (cls.indexOf('language-') === 0) lang = cls.slice('language-'.length);
+      });
+      if (!lang) {
+        var codeEl = container.querySelector('code');
+        if (codeEl) {
+          codeEl.classList.forEach(function(cls) {
+            if (cls.indexOf('language-') === 0) lang = cls.slice('language-'.length);
+          });
+        }
+      }
+      if (!lang) lang = 'plaintext';
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+
+      var header = document.createElement('div');
+      header.className = 'code-block-header';
+
+      var langLabel = document.createElement('span');
+      langLabel.className = 'code-block-lang';
+      langLabel.textContent = lang;
+      header.appendChild(langLabel);
+
       var button = document.createElement('button');
-      button.textContent = 'Copy';
+      button.type = 'button';
       button.className = 'copy-btn';
-      button.title = 'Copy code to clipboard';
-      button.onclick = function() {
-        var code = pre.querySelector('code');
-        var text = code ? code.textContent : pre.textContent;
+      button.title = '复制';
+      button.setAttribute('aria-label', '复制代码');
+
+      var icon = document.createElement('img');
+      icon.src = '/assets/imgs/copy.svg';
+      icon.alt = '';
+      icon.setAttribute('aria-hidden', 'true');
+      button.appendChild(icon);
+
+      header.appendChild(button);
+
+      container.parentNode.insertBefore(wrapper, container);
+      wrapper.appendChild(header);
+      wrapper.appendChild(container);
+
+      button.addEventListener('click', function() {
+        var code = container.querySelector('code');
+        var text = code ? code.textContent : container.textContent;
         navigator.clipboard.writeText(text).then(function() {
-          button.textContent = 'Copied!';
-          setTimeout(function() {
-            button.textContent = 'Copy';
-          }, 2000);
+          showToast('复制成功');
         }).catch(function(err) {
           console.error('Failed to copy: ', err);
+          showToast('复制失败');
         });
-      };
-      pre.appendChild(button);
+      });
     });
   });
 </script>
