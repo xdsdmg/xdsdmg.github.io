@@ -223,6 +223,47 @@ $toc-side-left: 30px;
   border-radius: 0;
 }
 
+// 修正 pre > code 的 font-size 叠加：pre 和 code 都设了 0.9375em，
+// 导致代码实际渲染为 0.9375*0.9375em。这里归一为 1em，使代码字号与 pre 一致，
+// 行号栏只需镜像 pre 即可精确对齐，不再依赖字体度量。
+.code-block pre > code {
+  font-size: 1em;
+}
+
+.code-block-body {
+  display: flex;
+  align-items: stretch;
+}
+
+.code-line-numbers {
+  flex: 0 0 auto;
+  padding: 8px 0; // 与 pre 的垂直 padding 对齐
+  font-family: $code-font-family;
+  // 与 .code-block pre > code 归一后的字号一致（0.9375em = pre 字号），
+  // 行高 1.5 与 pre 一致，这样行号与代码行盒完全同高。
+  font-size: 0.9375em;
+  line-height: $base-line-height;
+  text-align: right;
+  color: rgba(0, 0, 0, 0.4);
+  background: $code-background-color;
+  user-select: none;
+  overflow: hidden;
+}
+
+.code-line-numbers span {
+  display: block;
+  padding: 0 10px;
+}
+
+.code-block-body > .highlighter-rouge,
+.code-block-body > .highlight,
+.code-block-body > pre {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
 .copy-btn {
   display: inline-flex;
   align-items: center;

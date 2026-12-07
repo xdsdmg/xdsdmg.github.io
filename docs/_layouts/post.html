@@ -171,7 +171,30 @@ layout: base
 
       container.parentNode.insertBefore(wrapper, container);
       wrapper.appendChild(header);
-      wrapper.appendChild(container);
+
+      var body = document.createElement('div');
+      body.className = 'code-block-body';
+
+      var codeEl = container.querySelector('code');
+      var codeText = codeEl ? codeEl.textContent : container.textContent;
+      var lines = codeText.split('\n');
+      // Rouge 会在代码末尾补一个换行符，去掉这个多余的空行
+      if (lines.length > 1 && lines[lines.length - 1] === '') {
+        lines.pop();
+      }
+
+      var gutter = document.createElement('div');
+      gutter.className = 'code-line-numbers';
+      gutter.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < lines.length; i++) {
+        var lineNo = document.createElement('span');
+        lineNo.textContent = String(i + 1);
+        gutter.appendChild(lineNo);
+      }
+
+      wrapper.appendChild(body);
+      body.appendChild(gutter);
+      body.appendChild(container);
 
       button.addEventListener('click', function() {
         var code = container.querySelector('code');
