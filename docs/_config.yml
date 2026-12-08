@@ -58,6 +58,13 @@ minima:
   skin: classic
 timezone: Asia/Shanghai
 
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: true
+      wrap: false
+
 collections:
   storage_box:
     output: true

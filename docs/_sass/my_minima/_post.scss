@@ -197,7 +197,8 @@ $toc-side-left: 30px;
   position: relative;
   margin-bottom: $spacing-unit * .5;
   border-radius: 3px;
-  overflow: hidden;
+  overflow: hidden; // 旧浏览器回退：保持圆角裁剪
+  overflow: clip; // 不创建滚动容器，sticky 滚动条才能固定到页面滚动区域底部
 }
 
 .code-block-header {
@@ -217,51 +218,109 @@ $toc-side-left: 30px;
   white-space: nowrap;
 }
 
-.code-block .highlight,
+// 代码区统一横向滚动；行号通过 sticky 固定在左侧，不跟随滚动
+.code-block .highlighter-rouge {
+  margin: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  scrollbar-width: none; // Firefox：隐藏原生横向滚动条，改用镜像滚动条
+  -ms-overflow-style: none; // IE / 旧 Edge
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome / Safari / Edge
+  }
+}
+
 .code-block pre {
   margin-bottom: 0;
   border-radius: 0;
 }
 
-// 修正 pre > code 的 font-size 叠加：pre 和 code 都设了 0.9375em，
-// 导致代码实际渲染为 0.9375*0.9375em。这里归一为 1em，使代码字号与 pre 一致，
-// 行号栏只需镜像 pre 即可精确对齐，不再依赖字体度量。
-.code-block pre > code {
-  font-size: 1em;
-}
-
-.code-block-body {
-  display: flex;
-  align-items: stretch;
-}
-
-.code-line-numbers {
-  flex: 0 0 auto;
-  padding: 8px 0; // 与 pre 的垂直 padding 对齐
-  font-family: $code-font-family;
-  // 与 .code-block pre > code 归一后的字号一致（0.9375em = pre 字号），
-  // 行高 1.5 与 pre 一致，这样行号与代码行盒完全同高。
-  font-size: 0.9375em;
-  line-height: $base-line-height;
-  text-align: right;
-  color: rgba(0, 0, 0, 0.4);
+// Rouge 原生行号表格
+.rouge-table {
+  display: table; // 覆盖 base.scss 小屏下 table 的 display:block
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate; // sticky 在 collapse 下失效
+  border-spacing: 0;
+  overflow: visible; // 覆盖 base.scss 小屏下 table 的 overflow-x:auto，避免表格自身滚动
   background: $code-background-color;
-  user-select: none;
-  overflow: hidden;
+
+  tbody,
+  tr {
+    background: transparent;
+  }
+
+  td,
+  th {
+    border: 0;
+    padding: 0;
+    vertical-align: top; // 顶部对齐，保证行号与代码逐行对齐
+  }
+
+  pre {
+    margin: 0;
+    padding: 8px 12px; // 上下 padding 必须与 gutter 一致
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible; // 关闭 pre 自身的横向滚动，统一交给外层
+  }
+
+  .rouge-gutter {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 1%;
+    text-align: right;
+    color: rgba(0, 0, 0, 0.4);
+    background: $code-background-color; // 必须不透明，否则代码从行号下透出
+    user-select: none;
+
+    pre.lineno {
+      padding: 8px 10px; // 上下 8px 与代码 pre 一致
+      text-align: right;
+    }
+  }
 }
 
-.code-line-numbers span {
-  display: block;
-  padding: 0 10px;
+// 横向滚动条镜像：代码块很长时，固定在页面滚动区域底部，无需翻到代码块末尾
+.code-scrollbar {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  height: 14px;
+  padding: 2px 8px;
+  background: $code-background-color;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.code-block-body > .highlighter-rouge,
-.code-block-body > .highlight,
-.code-block-body > pre {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin-bottom: 0;
-  border-radius: 0;
+.code-scrollbar-track {
+  position: relative;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.code-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px; // JS 按可视比例设置
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 999px;
+  cursor: grab;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
 }
 
 .copy-btn {

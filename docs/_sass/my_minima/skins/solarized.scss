@@ -138,7 +138,7 @@ $table-border-color:    $sol-mono1 !default;
 // Syntax highlighting styles
 // --------------------------
 
-.highlight {
+div.highlighter-rouge {
   .c     { color: $sol-mono1; font-style: italic } // Comment
   .err   { color: $sol-red } // Error
   .k     { color: $sol-mono01; font-weight: bold } // Keyword

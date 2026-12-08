@@ -40,7 +40,7 @@ $lm-table-border-color:    $lm-border-color-01 !default;
 // ----------------------------------------------------------------------------
 
 @mixin lm-highlight {
-  .highlight {
+  div.highlighter-rouge {
     .c     { color: #4e5969; font-style: italic } // Comment
     .err   { color: #a61717; background-color: #e3d2d2 } // Error
     .k     { font-weight: bold } // Keyword
@@ -140,7 +140,7 @@ $dm-table-border-color:    $dm-border-color-01 !default;
 // ----------------------------------------------------------------------------
 
 @mixin dm-highlight {
-  .highlight {
+  div.highlighter-rouge {
     .c     { color: #545454; font-style: italic } // Comment
     .err   { color: #f07178; background-color: #e3d2d2 } // Error
     .k     { color: #89DDFF; font-weight: bold } // Keyword

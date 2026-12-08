@@ -127,9 +127,7 @@ layout: base
       }, 1800);
     }
 
-    document.querySelectorAll('pre').forEach(function(pre) {
-      var container = pre.closest('.highlighter-rouge') || pre;
-
+    function getLang(container) {
       var lang = '';
       container.classList.forEach(function(cls) {
         if (cls.indexOf('language-') === 0) lang = cls.slice('language-'.length);
@@ -142,7 +140,22 @@ layout: base
           });
         }
       }
-      if (!lang) lang = 'plaintext';
+      return lang || 'plaintext';
+    }
+
+    function getCodeText(container) {
+      // 原生行号方案下，代码在 .rouge-code pre 里，不能取容器文本（会带上行号）
+      var codePre = container.querySelector('.rouge-code pre');
+      if (codePre) return codePre.textContent;
+      var codeEl = container.querySelector('code');
+      if (codeEl) return codeEl.textContent;
+      return container.textContent;
+    }
+
+    function wrapCodeBlock(container) {
+      if (container.closest('.code-block')) return;
+
+      var lang = getLang(container);
 
       var wrapper = document.createElement('div');
       wrapper.className = 'code-block';
@@ -171,41 +184,103 @@ layout: base
 
       container.parentNode.insertBefore(wrapper, container);
       wrapper.appendChild(header);
+      wrapper.appendChild(container);
 
-      var body = document.createElement('div');
-      body.className = 'code-block-body';
+      // 横向滚动条镜像：代码块很长时，滚动条固定在页面滚动区域底部
+      var scrollbar = document.createElement('div');
+      scrollbar.className = 'code-scrollbar';
+      scrollbar.setAttribute('aria-hidden', 'true');
+      var track = document.createElement('div');
+      track.className = 'code-scrollbar-track';
+      var thumb = document.createElement('div');
+      thumb.className = 'code-scrollbar-thumb';
+      track.appendChild(thumb);
+      scrollbar.appendChild(track);
+      wrapper.appendChild(scrollbar);
 
-      var codeEl = container.querySelector('code');
-      var codeText = codeEl ? codeEl.textContent : container.textContent;
-      var lines = codeText.split('\n');
-      // Rouge 会在代码末尾补一个换行符，去掉这个多余的空行
-      if (lines.length > 1 && lines[lines.length - 1] === '') {
-        lines.pop();
+      function updateScrollbar() {
+        var hasOverflow = container.scrollWidth > container.clientWidth + 1;
+        if (!hasOverflow) {
+          scrollbar.style.display = 'none';
+          return;
+        }
+        scrollbar.style.display = 'block';
+
+        var trackWidth = track.clientWidth;
+        var maxScroll = container.scrollWidth - container.clientWidth;
+        var thumbWidth = Math.max(40, trackWidth * (container.clientWidth / container.scrollWidth));
+        var maxThumbLeft = trackWidth - thumbWidth;
+        var left = maxScroll > 0 ? (container.scrollLeft / maxScroll) * maxThumbLeft : 0;
+
+        thumb.style.width = thumbWidth + 'px';
+        thumb.style.left = left + 'px';
       }
 
-      var gutter = document.createElement('div');
-      gutter.className = 'code-line-numbers';
-      gutter.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < lines.length; i++) {
-        var lineNo = document.createElement('span');
-        lineNo.textContent = String(i + 1);
-        gutter.appendChild(lineNo);
-      }
+      container.addEventListener('scroll', updateScrollbar);
 
-      wrapper.appendChild(body);
-      body.appendChild(gutter);
-      body.appendChild(container);
+      // 拖动滑块滚动代码区
+      thumb.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+
+        var startX = e.clientX;
+        var startLeft = container.scrollLeft;
+        var trackWidth = track.clientWidth;
+        var thumbWidth = thumb.offsetWidth;
+        var maxScroll = container.scrollWidth - container.clientWidth;
+        var maxThumbLeft = trackWidth - thumbWidth;
+
+        function onMove(ev) {
+          var ratio = maxThumbLeft > 0 ? (ev.clientX - startX) / maxThumbLeft : 0;
+          ratio = Math.max(0, Math.min(1, ratio));
+          container.scrollLeft = startLeft + ratio * maxScroll;
+        }
+
+        function onUp() {
+          document.removeEventListener('pointermove', onMove);
+          document.removeEventListener('pointerup', onUp);
+        }
+
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup', onUp);
+      });
+
+      // 点击轨道跳转到对应位置
+      track.addEventListener('pointerdown', function(e) {
+        if (e.target === thumb) return;
+
+        var rect = track.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var thumbWidth = thumb.offsetWidth;
+        var trackWidth = track.clientWidth;
+        var maxScroll = container.scrollWidth - container.clientWidth;
+        var maxThumbLeft = trackWidth - thumbWidth;
+        var ratio = maxThumbLeft > 0 ? (x - thumbWidth / 2) / maxThumbLeft : 0;
+        ratio = Math.max(0, Math.min(1, ratio));
+        container.scrollLeft = ratio * maxScroll;
+      });
+
+      updateScrollbar();
+      window.addEventListener('resize', updateScrollbar);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateScrollbar);
+      }
 
       button.addEventListener('click', function() {
-        var code = container.querySelector('code');
-        var text = code ? code.textContent : container.textContent;
-        navigator.clipboard.writeText(text).then(function() {
+        navigator.clipboard.writeText(getCodeText(container)).then(function() {
           showToast('复制成功');
         }).catch(function(err) {
           console.error('Failed to copy: ', err);
           showToast('复制失败');
         });
       });
+    }
+
+    // 原生行号方案下，每个代码块是一个 div.highlighter-rouge（内含 rouge-table）
+    document.querySelectorAll('div.highlighter-rouge').forEach(wrapCodeBlock);
+
+    // 兜底：没有 rouge 包装的裸 <pre>（如手写的 HTML pre）
+    document.querySelectorAll('pre').forEach(function(pre) {
+      if (!pre.closest('.highlighter-rouge')) wrapCodeBlock(pre);
     });
   });
 </script>
