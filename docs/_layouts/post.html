@@ -230,9 +230,9 @@ layout: base
         var maxThumbLeft = trackWidth - thumbWidth;
 
         function onMove(ev) {
-          var ratio = maxThumbLeft > 0 ? (ev.clientX - startX) / maxThumbLeft : 0;
-          ratio = Math.max(0, Math.min(1, ratio));
-          container.scrollLeft = startLeft + ratio * maxScroll;
+          var dx = ev.clientX - startX;
+          var target = maxThumbLeft > 0 ? startLeft + (dx / maxThumbLeft) * maxScroll : startLeft;
+          container.scrollLeft = Math.max(0, Math.min(maxScroll, target));
         }
 
         function onUp() {

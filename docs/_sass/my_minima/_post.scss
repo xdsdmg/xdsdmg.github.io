@@ -290,18 +290,16 @@ $toc-side-left: 30px;
   display: none;
   position: sticky;
   bottom: 0;
+  z-index: 2; // 高于 .rouge-gutter(z-index:1)，sticky 时盖过行号栏，保持整宽可见
   height: 14px;
   padding: 2px 8px;
   background: $code-background-color;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .code-scrollbar-track {
   position: relative;
   height: 100%;
-  background: rgba(0, 0, 0, 0.08);
   border-radius: 999px;
-  cursor: pointer;
 }
 
 .code-scrollbar-thumb {
@@ -312,14 +310,9 @@ $toc-side-left: 30px;
   width: 40px; // JS 按可视比例设置
   background: rgba(0, 0, 0, 0.4);
   border-radius: 999px;
-  cursor: grab;
 
   &:hover {
     background: rgba(0, 0, 0, 0.55);
-  }
-
-  &:active {
-    cursor: grabbing;
   }
 }
 
