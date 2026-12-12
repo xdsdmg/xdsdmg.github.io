@@ -11,29 +11,29 @@ $color-scheme-dark: false !default;
 // Light mode
 // ----------
 
-$lm-brand-color:           #828282 !default;
-$lm-brand-color-light:     color.adjust($lm-brand-color, $lightness: 40%, $space: hsl) !default;
-$lm-brand-color-dark:      color.adjust($lm-brand-color, $lightness: -25%, $space: hsl) !default;
+$lm-brand-color: #828282 !default;
+$lm-brand-color-light: color.adjust($lm-brand-color, $lightness: 40%, $space: hsl) !default;
+$lm-brand-color-dark: color.adjust($lm-brand-color, $lightness: -25%, $space: hsl) !default;
 
-$lm-site-title-color:      $lm-brand-color-dark !default;
+$lm-site-title-color: $lm-brand-color-dark !default;
 
-$lm-text-color:            #111111 !default;
-$lm-background-color:      #fdfdfd !default;
+$lm-text-color: #111111 !default;
+$lm-background-color: #fdfdfd !default;
 $lm-code-background-color: #f1e4bc !default;
 
-$lm-link-base-color:       #2a7ae2 !default;
-$lm-link-visited-color:    color.adjust($lm-link-base-color, $lightness: -15%, $space: hsl) !default;
-$lm-link-hover-color:      $lm-text-color !default;
+$lm-link-base-color: #2a7ae2 !default;
+$lm-link-visited-color: color.adjust($lm-link-base-color, $lightness: -15%, $space: hsl) !default;
+$lm-link-hover-color: $lm-text-color !default;
 
-$lm-border-color-01:       $lm-brand-color-light !default;
-$lm-border-color-02:       color.adjust($lm-brand-color, $lightness: 35%, $space: hsl) !default;
-$lm-border-color-03:       $lm-brand-color-dark !default;
+$lm-border-color-01: $lm-brand-color-light !default;
+$lm-border-color-02: color.adjust($lm-brand-color, $lightness: 35%, $space: hsl) !default;
+$lm-border-color-03: $lm-brand-color-dark !default;
 
-$lm-table-text-color:      color.adjust($lm-text-color, $lightness: 18%, $space: hsl) !default;
-$lm-table-zebra-color:     color.adjust($lm-brand-color, $lightness: 46%, $space: hsl) !default;
+$lm-table-text-color: color.adjust($lm-text-color, $lightness: 18%, $space: hsl) !default;
+$lm-table-zebra-color: color.adjust($lm-brand-color, $lightness: 46%, $space: hsl) !default;
 $lm-table-header-bg-color: color.adjust($lm-brand-color, $lightness: 43%, $space: hsl) !default;
-$lm-table-header-border:   color.adjust($lm-brand-color, $lightness: 37%, $space: hsl) !default;
-$lm-table-border-color:    $lm-border-color-01 !default;
+$lm-table-header-border: color.adjust($lm-brand-color, $lightness: 37%, $space: hsl) !default;
+$lm-table-border-color: $lm-border-color-01 !default;
 
 
 // Syntax highlighting styles should be adjusted appropriately for every "skin"
@@ -107,29 +107,29 @@ $lm-table-border-color:    $lm-border-color-01 !default;
 // Dark mode
 // ---------
 
-$dm-brand-color:           #999999 !default;
-$dm-brand-color-light:     color.adjust($dm-brand-color, $lightness: 5%, $space: hsl) !default;
-$dm-brand-color-dark:      color.adjust($dm-brand-color, $lightness: -35%, $space: hsl) !default;
+$dm-brand-color: #999999 !default;
+$dm-brand-color-light: color.adjust($dm-brand-color, $lightness: 5%, $space: hsl) !default;
+$dm-brand-color-dark: color.adjust($dm-brand-color, $lightness: -35%, $space: hsl) !default;
 
-$dm-site-title-color:      $dm-brand-color-light !default;
+$dm-site-title-color: $dm-brand-color-light !default;
 
-$dm-text-color:            #bbbbbb !default;
-$dm-background-color:      #181818 !default;
+$dm-text-color: #bbbbbb !default;
+$dm-background-color: #181818 !default;
 $dm-code-background-color: #212121 !default;
 
-$dm-link-base-color:       #79b8ff !default;
-$dm-link-visited-color:    $dm-link-base-color !default;
-$dm-link-hover-color:      $dm-text-color !default;
+$dm-link-base-color: #79b8ff !default;
+$dm-link-visited-color: $dm-link-base-color !default;
+$dm-link-hover-color: $dm-text-color !default;
 
-$dm-border-color-01:       $dm-brand-color-dark !default;
-$dm-border-color-02:       $dm-brand-color-light !default;
-$dm-border-color-03:       $dm-brand-color !default;
+$dm-border-color-01: $dm-brand-color-dark !default;
+$dm-border-color-02: $dm-brand-color-light !default;
+$dm-border-color-03: $dm-brand-color !default;
 
-$dm-table-text-color:      $dm-text-color !default;
-$dm-table-zebra-color:     color.adjust($dm-background-color, $lightness: 4%, $space: hsl) !default;
+$dm-table-text-color: $dm-text-color !default;
+$dm-table-zebra-color: color.adjust($dm-background-color, $lightness: 4%, $space: hsl) !default;
 $dm-table-header-bg-color: color.adjust($dm-background-color, $lightness: 10%, $space: hsl) !default;
-$dm-table-header-border:   color.adjust($dm-background-color, $lightness: 21%, $space: hsl) !default;
-$dm-table-border-color:    $dm-border-color-01 !default;
+$dm-table-header-border: color.adjust($dm-background-color, $lightness: 21%, $space: hsl) !default;
+$dm-table-border-color: $dm-border-color-01 !default;
 
 
 // Syntax highlighting styles should be adjusted appropriately for every "skin"
@@ -323,7 +323,9 @@ $table-border-color: $lm-table-border-color;
   $table-border-color: var(--minima-table-border-color);
 
 
-} @else if $color-scheme-dark {
+}
+
+@else if $color-scheme-dark {
 
   // Dark skin (always dark mode)
 
@@ -354,7 +356,9 @@ $table-border-color: $lm-table-border-color;
   @include dm-highlight;
 
 
-} @else {
+}
+
+@else {
 
   // Classic skin syntax highlighting
   @include lm-highlight;
